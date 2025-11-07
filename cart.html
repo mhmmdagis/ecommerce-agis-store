@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang Belanja - Agis Store</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="agis-header">
+      <div class="agis-container">
+        <div class="agis-navbar">
+          <div class="agis-logo">
+            <h1><a href="index.html">Agis Store</a></h1>
+          </div>
+          <nav class="agis-nav">
+            <ul class="agis-nav-list">
+              <li><a href="index.html" class="agis-nav-link">Home</a></li>
+              <li><a href="products.html" class="agis-nav-link">Produk</a></li>
+              <li>
+                <a href="about.html" class="agis-nav-link">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="guestbook.html" class="agis-nav-link">Buku Tamu</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="agis-nav-icons">
+            <a href="cart.html" class="agis-icon-link">
+              <span class="agis-icon agis-cart-icon"></span>
+              <span class="agis-badge" id="agis-cart-count">0</span>
+            </a>
+            <button class="agis-mobile-toggle" id="agis-mobile-toggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="agis-about-hero">
+      <div class="agis-container">
+        <h1>Keranjang Belanja</h1>
+        <p>Review pesanan Anda sebelum checkout</p>
+      </div>
+    </section>
+
+    <!-- Cart Content -->
+    <section class="agis-section">
+      <div class="agis-container">
+        <div class="agis-cart-container">
+          <div id="agis-cart-items">
+            <!-- Item keranjang akan dimuat oleh JavaScript -->
+          </div>
+          <div class="agis-cart-summary">
+            <div>
+              <h3>Total: <span id="agis-cart-total">Rp 0</span></h3>
+            </div>
+            <div>
+              <button class="agis-btn agis-btn-secondary" id="agis-clear-cart">
+                Kosongkan Keranjang
+              </button>
+              <a
+                href="checkout.html"
+                class="agis-btn agis-btn-primary"
+                id="agis-checkout-btn"
+                >Checkout</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="agis-footer">
+      <div class="agis-container">
+        <div class="agis-footer-content">
+          <div class="agis-footer-section">
+            <h3>Agis Store</h3>
+            <p>
+              Toko online terpercaya dengan berbagai produk berkualitas untuk
+              kebutuhan sehari-hari.
+            </p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Menu Cepat</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Produk</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="guestbook.html">Buku Tamu</a></li>
+            </ul>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Kontak Saya</h4>
+            <p>Email: 2303010197@unper.ac.id</p>
+            <p>Telepon: 085137634483</p>
+            <p>Alamat: Jl. Sukaraja - Tanjungjaya</p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Ikuti Saya</h4>
+            <div class="agis-social-links">
+              <a href="https://github.com/mhmmdagis" class="agis-social-link"
+                >GitHub</a
+              >
+              <a
+                href="https://www.instagram.com/mhmmd_agiss/"
+                class="agis-social-link"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="agis-footer-bottom">
+          <p>&copy; 2025 Agis Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/cart.js"></script>
+  </body>
+</html>

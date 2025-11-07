@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout - Agis Store</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="agis-header">
+      <div class="agis-container">
+        <div class="agis-navbar">
+          <div class="agis-logo">
+            <h1><a href="index.html">Agis Store</a></h1>
+          </div>
+          <nav class="agis-nav">
+            <ul class="agis-nav-list">
+              <li><a href="index.html" class="agis-nav-link">Home</a></li>
+              <li><a href="products.html" class="agis-nav-link">Produk</a></li>
+              <li>
+                <a href="about.html" class="agis-nav-link">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="guestbook.html" class="agis-nav-link">Buku Tamu</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="agis-nav-icons">
+            <a href="cart.html" class="agis-icon-link">
+              <span class="agis-icon agis-cart-icon"></span>
+              <span class="agis-badge" id="agis-cart-count">0</span>
+            </a>
+            <button class="agis-mobile-toggle" id="agis-mobile-toggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="agis-about-hero">
+      <div class="agis-container">
+        <h1>Checkout</h1>
+        <p>Lengkapi data untuk menyelesaikan pesanan</p>
+      </div>
+    </section>
+
+    <!-- Checkout Content -->
+    <section class="agis-section">
+      <div class="agis-container">
+        <div class="agis-checkout-container">
+          <div class="agis-checkout-form">
+            <h2>Informasi Pengiriman</h2>
+            <form id="agis-checkout-form">
+              <div class="agis-form-group">
+                <label for="agis-name" class="agis-form-label"
+                  >Nama Lengkap</label
+                >
+                <input
+                  type="text"
+                  id="agis-name"
+                  name="name"
+                  class="agis-form-control"
+                  required
+                />
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-email" class="agis-form-label">Email</label>
+                <input
+                  type="email"
+                  id="agis-email"
+                  name="email"
+                  class="agis-form-control"
+                  required
+                />
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-phone" class="agis-form-label"
+                  >Nomor Telepon</label
+                >
+                <input
+                  type="tel"
+                  id="agis-phone"
+                  name="phone"
+                  class="agis-form-control"
+                  required
+                />
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-address" class="agis-form-label"
+                  >Alamat Lengkap</label
+                >
+                <textarea
+                  id="agis-address"
+                  name="address"
+                  class="agis-form-control agis-form-textarea"
+                  required
+                ></textarea>
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-city" class="agis-form-label">Kota</label>
+                <input
+                  type="text"
+                  id="agis-city"
+                  name="city"
+                  class="agis-form-control"
+                  required
+                />
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-postal-code" class="agis-form-label"
+                  >Kode Pos</label
+                >
+                <input
+                  type="text"
+                  id="agis-postal-code"
+                  name="postal-code"
+                  class="agis-form-control"
+                  required
+                />
+              </div>
+              <div class="agis-form-group">
+                <label for="agis-notes" class="agis-form-label"
+                  >Catatan (Opsional)</label
+                >
+                <textarea
+                  id="agis-notes"
+                  name="notes"
+                  class="agis-form-control agis-form-textarea"
+                ></textarea>
+              </div>
+
+              <h2>Metode Pembayaran</h2>
+              <div class="agis-form-group">
+                <label for="agis-payment-method" class="agis-form-label"
+                  >Pilih Metode Pembayaran</label
+                >
+                <select
+                  id="agis-payment-method"
+                  name="payment-method"
+                  class="agis-form-control"
+                  required
+                >
+                  <option value="">-- Pilih Metode --</option>
+                  <option value="credit-card">Kartu Kredit</option>
+                  <option value="debit-card">Kartu Debit</option>
+                  <option value="bank-transfer">Transfer Bank</option>
+                  <option value="cod">Bayar di Tempat (COD)</option>
+                </select>
+              </div>
+
+              <div id="agis-card-payment-fields" style="display: none">
+                <div class="agis-form-group">
+                  <label for="agis-card-number" class="agis-form-label"
+                    >Nomor Kartu</label
+                  >
+                  <input
+                    type="text"
+                    id="agis-card-number"
+                    name="card-number"
+                    class="agis-form-control"
+                  />
+                </div>
+                <div class="agis-form-group">
+                  <label for="agis-expiry-date" class="agis-form-label"
+                    >Tanggal Kadaluarsa</label
+                  >
+                  <input
+                    type="text"
+                    id="agis-expiry-date"
+                    name="expiry-date"
+                    placeholder="MM/YY"
+                    class="agis-form-control"
+                  />
+                </div>
+                <div class="agis-form-group">
+                  <label for="agis-cvv" class="agis-form-label">CVV</label>
+                  <input
+                    type="text"
+                    id="agis-cvv"
+                    name="cvv"
+                    class="agis-form-control"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                class="agis-btn agis-btn-primary"
+                style="width: 100%; margin-top: 1rem"
+              >
+                Bayar Sekarang
+              </button>
+            </form>
+          </div>
+
+          <div class="agis-order-summary">
+            <h2>Ringkasan Pesanan</h2>
+            <div id="agis-order-items">
+              <!-- Item pesanan akan dimuat oleh JavaScript -->
+            </div>
+            <div class="agis-order-summary-item">
+              <span>Subtotal</span>
+              <span id="agis-order-subtotal">Rp 0</span>
+            </div>
+            <div class="agis-order-summary-item">
+              <span>Pengiriman</span>
+              <span id="agis-order-shipping">Rp 0</span>
+            </div>
+            <div class="agis-order-total">
+              <span>Total</span>
+              <span id="agis-order-total">Rp 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="agis-footer">
+      <div class="agis-container">
+        <div class="agis-footer-content">
+          <div class="agis-footer-section">
+            <h3>Agis Store</h3>
+            <p>
+              Toko online terpercaya dengan berbagai produk berkualitas untuk
+              kebutuhan sehari-hari.
+            </p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Menu Cepat</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Produk</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="guestbook.html">Buku Tamu</a></li>
+            </ul>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Kontak Saya</h4>
+            <p>Email: 2303010197@unper.ac.id</p>
+            <p>Telepon: 085137634483</p>
+            <p>Alamat: Jl. Sukaraja - Tanjungjaya</p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Ikuti Saya</h4>
+            <div class="agis-social-links">
+              <a href="https://github.com/mhmmdagis" class="agis-social-link"
+                >GitHub</a
+              >
+              <a
+                href="https://www.instagram.com/mhmmd_agiss/"
+                class="agis-social-link"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="agis-footer-bottom">
+          <p>&copy; 2025 Agis Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/checkout.js"></script>
+  </body>
+</html>

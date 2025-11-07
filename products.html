@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produk - Agis Store</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="agis-header">
+      <div class="agis-container">
+        <div class="agis-navbar">
+          <div class="agis-logo">
+            <h1><a href="index.html">Agis Store</a></h1>
+          </div>
+          <nav class="agis-nav">
+            <ul class="agis-nav-list">
+              <li><a href="index.html" class="agis-nav-link">Home</a></li>
+              <li>
+                <a href="products.html" class="agis-nav-link agis-active"
+                  >Produk</a
+                >
+              </li>
+              <li>
+                <a href="about.html" class="agis-nav-link">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="guestbook.html" class="agis-nav-link">Buku Tamu</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="agis-nav-icons">
+            <a href="cart.html" class="agis-icon-link">
+              <span class="agis-icon agis-cart-icon"></span>
+              <span class="agis-badge" id="agis-cart-count">0</span>
+            </a>
+            <button class="agis-mobile-toggle" id="agis-mobile-toggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="agis-about-hero">
+      <div class="agis-container">
+        <h1>Katalog Produk</h1>
+        <p>Temukan berbagai produk berkualitas dengan harga terbaik</p>
+      </div>
+    </section>
+
+    <!-- Products Content -->
+    <section class="agis-section">
+      <div class="agis-container">
+        <div class="agis-products-filter">
+          <div class="agis-search-box">
+            <input
+              type="text"
+              id="agis-search-input"
+              placeholder="Cari produk..."
+              class="agis-form-control"
+            />
+            <button id="agis-search-btn" class="agis-btn agis-btn-primary">
+              Cari
+            </button>
+          </div>
+          <div class="agis-category-filter">
+            <select id="agis-category-select" class="agis-form-control">
+              <option value="">Semua Kategori</option>
+              <option value="laptop">Laptop</option>
+              <option value="handphone">Handphone</option>
+              <option value="monitor">Monitor</option>
+            </select>
+          </div>
+        </div>
+        <div class="agis-products-grid" id="agis-products-container">
+          <!-- Produk akan dimuat oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="agis-footer">
+      <div class="agis-container">
+        <div class="agis-footer-content">
+          <div class="agis-footer-section">
+            <h3>Agis Store</h3>
+            <p>
+              Toko online terpercaya dengan berbagai produk berkualitas untuk
+              kebutuhan sehari-hari.
+            </p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Menu Cepat</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Produk</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="guestbook.html">Buku Tamu</a></li>
+            </ul>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Kontak Saya</h4>
+            <p>Email: 2303010197@unper.ac.id</p>
+            <p>Telepon: 085137634483</p>
+            <p>Alamat: Jl. Sukaraja - Tanjungjaya</p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Ikuti Saya</h4>
+            <div class="agis-social-links">
+              <a href="https://github.com/mhmmdagis" class="agis-social-link"
+                >GitHub</a
+              >
+              <a
+                href="https://www.instagram.com/mhmmd_agiss/"
+                class="agis-social-link"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="agis-footer-bottom">
+          <p>&copy; 2025 Agis Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+      function agisEnhanceSelect(selectElement) {
+        if (!selectElement) return;
+
+        selectElement.classList.add("agis-native-select");
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "agis-custom-select";
+
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "agis-custom-select-toggle";
+
+        const labelSpan = document.createElement("span");
+        labelSpan.className = "agis-custom-select-label";
+        labelSpan.textContent =
+          selectElement.options[selectElement.selectedIndex]?.textContent ||
+          "Pilih";
+
+        const caretSpan = document.createElement("span");
+        caretSpan.className = "agis-custom-select-caret";
+
+        toggle.append(labelSpan, caretSpan);
+
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "agis-custom-select-options";
+
+        Array.from(selectElement.options).forEach((option) => {
+          const optionButton = document.createElement("button");
+          optionButton.type = "button";
+          optionButton.className = "agis-custom-select-option";
+          optionButton.dataset.value = option.value;
+          optionButton.textContent = option.textContent;
+          if (option.selected) {
+            optionButton.classList.add("agis-selected");
+          }
+          optionsContainer.appendChild(optionButton);
+        });
+
+        wrapper.append(toggle, optionsContainer);
+        selectElement.parentNode.appendChild(wrapper);
+
+        toggle.addEventListener("click", () => {
+          document
+            .querySelectorAll(".agis-custom-select.open")
+            .forEach((open) => {
+              if (open !== wrapper) {
+                open.classList.remove("open");
+              }
+            });
+          wrapper.classList.toggle("open");
+        });
+
+        optionsContainer.addEventListener("click", (event) => {
+          const optionButton = event.target.closest(
+            ".agis-custom-select-option"
+          );
+          if (!optionButton) return;
+
+          const value = optionButton.dataset.value || "";
+          selectElement.value = value;
+
+          selectElement.dispatchEvent(new Event("change", { bubbles: true }));
+
+          optionsContainer
+            .querySelectorAll(".agis-custom-select-option")
+            .forEach((btn) => btn.classList.remove("agis-selected"));
+          optionButton.classList.add("agis-selected");
+
+          labelSpan.textContent = optionButton.textContent;
+          wrapper.classList.remove("open");
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!wrapper.contains(event.target)) {
+            wrapper.classList.remove("open");
+          }
+        });
+
+        selectElement.addEventListener("change", () => {
+          const selectedOption = optionsContainer.querySelector(
+            `.agis-custom-select-option[data-value="${selectElement.value}"]`
+          );
+
+          if (selectedOption) {
+            optionsContainer
+              .querySelectorAll(".agis-custom-select-option")
+              .forEach((btn) => btn.classList.remove("agis-selected"));
+            selectedOption.classList.add("agis-selected");
+            labelSpan.textContent = selectedOption.textContent;
+          }
+        });
+      }
+
+      // Fungsi untuk menampilkan semua produk
+      function agisDisplayAllProducts() {
+        const products = agisGetProducts();
+        agisDisplayProducts(products, "agis-products-container");
+      }
+
+      // Fungsi untuk mencari produk
+      function agisSearchProducts() {
+        const searchTerm = document
+          .getElementById("agis-search-input")
+          .value.toLowerCase();
+        const category = document.getElementById("agis-category-select").value;
+        const products = agisGetProducts();
+
+        let filteredProducts = products;
+
+        if (searchTerm) {
+          filteredProducts = filteredProducts.filter(
+            (product) =>
+              product.name.toLowerCase().includes(searchTerm) ||
+              product.description.toLowerCase().includes(searchTerm)
+          );
+        }
+
+        if (category) {
+          filteredProducts = filteredProducts.filter(
+            (product) => product.category === category
+          );
+        }
+
+        agisDisplayProducts(filteredProducts, "agis-products-container");
+      }
+
+      // Inisialisasi produk saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", function () {
+        agisDisplayAllProducts();
+
+        const categorySelect = document.getElementById("agis-category-select");
+        agisEnhanceSelect(categorySelect);
+
+        // Event listener untuk pencarian
+        document
+          .getElementById("agis-search-btn")
+          .addEventListener("click", agisSearchProducts);
+        document
+          .getElementById("agis-search-input")
+          .addEventListener("keyup", function (e) {
+            if (e.key === "Enter") {
+              agisSearchProducts();
+            }
+          });
+
+        // Event listener untuk filter kategori
+        document
+          .getElementById("agis-category-select")
+          .addEventListener("change", agisSearchProducts);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Produk - Agis Store</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="agis-header">
+      <div class="agis-container">
+        <div class="agis-navbar">
+          <div class="agis-logo">
+            <h1><a href="index.html">Agis Store</a></h1>
+          </div>
+          <nav class="agis-nav">
+            <ul class="agis-nav-list">
+              <li><a href="index.html" class="agis-nav-link">Home</a></li>
+              <li><a href="products.html" class="agis-nav-link">Produk</a></li>
+              <li>
+                <a href="about.html" class="agis-nav-link">Tentang Kami</a>
+              </li>
+              <li>
+                <a href="guestbook.html" class="agis-nav-link">Buku Tamu</a>
+              </li>
+            </ul>
+          </nav>
+          <div class="agis-nav-icons">
+            <a href="cart.html" class="agis-icon-link">
+              <span class="agis-icon agis-cart-icon"></span>
+              <span class="agis-badge" id="agis-cart-count">0</span>
+            </a>
+            <button class="agis-mobile-toggle" id="agis-mobile-toggle">
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Product Detail -->
+    <section class="agis-section">
+      <div class="agis-container">
+        <div id="agis-product-detail">
+          <!-- Detail produk akan dimuat oleh JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="agis-footer">
+      <div class="agis-container">
+        <div class="agis-footer-content">
+          <div class="agis-footer-section">
+            <h3>Agis Store</h3>
+            <p>
+              Toko online terpercaya dengan berbagai produk berkualitas untuk
+              kebutuhan sehari-hari.
+            </p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Menu Cepat</h4>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="products.html">Produk</a></li>
+              <li><a href="about.html">Tentang Kami</a></li>
+              <li><a href="guestbook.html">Buku Tamu</a></li>
+            </ul>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Kontak Saya</h4>
+            <p>Email: 2303010197@unper.ac.id</p>
+            <p>Telepon: 085137634483</p>
+            <p>Alamat: Jl. Sukaraja - Tanjungjaya</p>
+          </div>
+          <div class="agis-footer-section">
+            <h4>Ikuti Saya</h4>
+            <div class="agis-social-links">
+              <a href="https://github.com/mhmmdagis" class="agis-social-link"
+                >GitHub</a
+              >
+              <a
+                href="https://www.instagram.com/mhmmd_agiss/"
+                class="agis-social-link"
+                >Instagram</a
+              >
+            </div>
+          </div>
+        </div>
+        <div class="agis-footer-bottom">
+          <p>&copy; 2025 Agis Store. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/products.js"></script>
+    <script>
+      // Fungsi untuk mendapatkan parameter URL
+      function agisGetUrlParameter(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+      }
+
+      // Fungsi untuk menampilkan detail produk
+      function agisDisplayProductDetail() {
+        const productId = parseInt(agisGetUrlParameter("id"));
+        const products = agisGetProducts();
+        const product = products.find((p) => p.id === productId);
+        const container = document.getElementById("agis-product-detail");
+
+        if (!product) {
+          container.innerHTML = `
+                    <div class="agis-empty-state">
+                        <h3>Produk tidak ditemukan</h3>
+                        <a href="products.html" class="agis-btn agis-btn-primary">Kembali ke Katalog</a>
+                    </div>
+                `;
+          return;
+        }
+
+        container.innerHTML = `
+                <div class="agis-product-detail">
+                    <div class="agis-product-detail-image">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="agis-product-detail-info">
+                        <h1>${product.name}</h1>
+                        <p class="agis-product-detail-price">Rp ${product.price.toLocaleString(
+                          "id-ID"
+                        )}</p>
+                        <p class="agis-product-detail-category">Kategori: <span class="agis-category-badge">${
+                          product.category.charAt(0).toUpperCase() +
+                          product.category.slice(1)
+                        }</span></p>
+                        <div class="agis-product-detail-description">
+                            <h3>Deskripsi Singkat:</h3>
+                            <p>${product.description}</p>
+                            <h3>Spesifikasi Lengkap:</h3>
+                            <div class="agis-full-description">
+                                ${product.fullDescription
+                                  .split("\n")
+                                  .map((line) =>
+                                    line.trim().startsWith("-")
+                                      ? `<li>${line.substring(1).trim()}</li>`
+                                      : `<p>${line.trim()}</p>`
+                                  )
+                                  .join("")}
+                            </div>
+                        </div>
+                        <div class="agis-product-detail-actions">
+                            <button class="agis-btn agis-btn-primary agis-add-to-cart-detail" data-id="${
+                              product.id
+                            }">Tambah ke Keranjang</button>
+                            <a href="products.html" class="agis-btn agis-btn-secondary">Kembali</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+        // Tambahkan event listener untuk tombol tambah ke keranjang
+        document
+          .querySelector(".agis-add-to-cart-detail")
+          .addEventListener("click", function () {
+            agisAddToCart(product.id);
+          });
+      }
+
+      // Inisialisasi detail produk saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", function () {
+        agisDisplayProductDetail();
+      });
+    </script>
+  </body>
+</html>
